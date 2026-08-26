@@ -14,21 +14,21 @@ import re
 import sys
 
 REPLACEMENTS = [
-    ("APPS_DATA", "data/apps.json", "[]"),
-    ("PY_INSIGHTS", "data/insights.json", "null"),
-    ("VERIFICATION_META", "data/verification_meta.json", "null"),
-    ("VERIFICATION_SAMPLE", "data/verification_sample.json", "[]"),
-    ("DEFEATED_APPS", "data/defeated_apps.json", "[]"),
-    ("HUMAN_LOOP_ITEMS", "data/human_loop.json", "[]"),
+    ("APPS_DATA", "data/apps.json"),
+    ("PY_INSIGHTS", "data/insights.json"),
+    ("VERIFICATION_META", "data/verification_meta.json"),
+    ("VERIFICATION_SAMPLE", "data/verification_sample.json"),
+    ("DEFEATED_APPS", "data/defeated_apps.json"),
+    ("HUMAN_LOOP_ITEMS", "data/human_loop.json"),
 ]
 
 
-def load_or_default(path, default_literal):
+def load_or_default(path):
     try:
         with open(path) as f:
             return json.load(f)
     except FileNotFoundError:
-        print(f"  (skip) {path} not found, leaving default {default_literal}", file=sys.stderr)
+        print(f"  (skip) {path} not found, leaving current value", file=sys.stderr)
         return None
 
 
@@ -41,22 +41,26 @@ def main():
     with open(args.html) as f:
         html = f.read()
 
-    for marker, path, default_literal in REPLACEMENTS:
-        data = load_or_default(path, default_literal)
+    for marker, path in REPLACEMENTS:
+        data = load_or_default(path)
         if data is None:
             continue
-        pattern = re.compile(re.escape(f"/*__{marker}__*/") + re.escape(default_literal))
+        # Matches from the marker comment up to the statement-terminating ";\n" --
+        # safe because json.dumps() with no indent never emits a raw newline, so
+        # this works whether the marker still holds its pristine default ([]/null)
+        # or a previously-injected payload (re-running this script is idempotent).
+        pattern = re.compile(re.escape(f"/*__{marker}__*/") + r".*?;\n")
         payload = json.dumps(data)
-        replacement = f"/*__{marker}__*/{payload}"
+        replacement = f"/*__{marker}__*/{payload};\n"
         new_html, n = pattern.subn(lambda m: replacement, html, count=1)
         if n == 0:
-            print(f"  WARNING: marker for {marker} not found or already replaced", file=sys.stderr)
+            print(f"  WARNING: marker for {marker} not found", file=sys.stderr)
         html = new_html
         print(f"  injected {path} -> {marker} ({len(payload)} bytes)")
 
     if args.repo_url:
         repo_json = json.dumps(args.repo_url)
-        html, n = re.subn(r'"__GITHUB_REPO_URL__"', lambda m: repo_json, html, count=1)
+        html, n = re.subn(r'const GITHUB_REPO_URL = ".*?";', lambda m: f"const GITHUB_REPO_URL = {repo_json};", html, count=1)
         if n:
             print(f"  injected repo URL -> {args.repo_url}")
 

@@ -12,13 +12,14 @@ import re
 from collections import Counter, defaultdict
 
 BLOCKER_PATTERNS = [
-    (r"partner|reseller|isv|contact sales|sales[- ]gated|business development", "Partner / sales-gated approval"),
-    (r"business verification|meta business|identity verification|kyc", "Business / identity verification"),
-    (r"approval|review process|app review|whitelist|allowlist|waitlist", "Manual approval / review process"),
-    (r"enterprise[- ]only|enterprise plan|no public (tier|pricing)|paid plan required", "Enterprise-only / no public self-serve tier"),
-    (r"no public (api|docs)|no documented api|closed api|private api", "No public API / docs"),
-    (r"existing (client|customer)|current customer|must be a customer", "Existing-customer-only access"),
-    (r"funded account|paid account|active subscription", "Requires active paid account"),
+    (r"partner|reseller|isv|sales.{0,15}(call|demo|contact|led|gated)|contact sales|business development|book(ing)? a demo|schedule a demo", "Partner / sales-gated approval"),
+    (r"business verification|meta business|identity verification|\bkyc\b", "Business / identity verification"),
+    (r"existing.{0,15}(client|customer|seller|account)|current customer|must be a (customer|registered)|already be a (registered|paying)|enterprise contract", "Existing-customer-only access"),
+    (r"enterprise[\s-]*(plan|only|tier)|no public (tier|pricing)|contact for pricing", "Enterprise-only / no public self-serve tier"),
+    (r"approv\w*|\breview(ed|s)?\b|whitelist|allowlist|waitlist", "Manual approval / review process"),
+    (r"paid.{0,20}(plan|tier|subscription|account|business|professional|team)|no (free|perpetual free) tier|\$[\d,]+(-[\d,]+)?\s*/\s*mo|funded.{0,20}account", "Requires a paid plan or account"),
+    (r"no public (api|docs)|no documented api|closed api|private api|no discoverable public (api|product)", "No public API / docs"),
+    (r"no centralized oauth|per-instance|own (bolt|database) connection|no universal.*oauth|tied.{0,15}(1:1|one-to-one|to each)", "Per-instance credentials, no centralized OAuth"),
     (r"open[- ]source|local (cli|tool|package)|no hosted api", "Local/OSS tool, no hosted API to gate"),
 ]
 

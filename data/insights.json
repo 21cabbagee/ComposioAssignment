@@ -41,28 +41,44 @@
   },
   "top_blockers": [
     [
-      "Other / app-specific blocker",
-      23
+      "Partner / sales-gated approval",
+      9
     ],
     [
-      "Partner / sales-gated approval",
-      6
+      "Manual approval / review process",
+      8
+    ],
+    [
+      "Requires a paid plan or account",
+      7
     ],
     [
       "No public API / docs",
       4
     ],
     [
-      "Manual approval / review process",
+      "Per-instance credentials, no centralized OAuth",
       3
+    ],
+    [
+      "Other / app-specific blocker",
+      2
     ],
     [
       "Business / identity verification",
       2
     ],
     [
+      "Existing-customer-only access",
+      2
+    ],
+    [
       "Local/OSS tool, no hosted API to gate",
       2
+    ],
+    [
+      "Enterprise-only / no public self-serve tier",
+      1
     ]
   ],
   "category_stats": {
