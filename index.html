@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Composio App Research — 100 Apps, 10 Categories, One Verified Dataset</title>
+<meta name="description" content="A production-shaped research pipeline: 10 parallel agents research 100 SaaS apps for auth, gating, API surface, and MCP presence — verified, not just generated." />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #0d0d0d;
+    --surface: #1a1a19;
+    --surface-2: #212120;
+    --surface-3: #272726;
+    --text-primary: #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted: #898781;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+    --border: rgba(255,255,255,0.10);
+    --border-strong: rgba(255,255,255,0.16);
+    --cat-blue: #3987e5;
+    --cat-orange: #d95926;
+    --cat-aqua: #199e70;
+    --cat-yellow: #c98500;
+    --cat-magenta: #d55181;
+    --cat-green: #4caf50;
+    --cat-violet: #9085e9;
+    --cat-red: #e66767;
+    --status-good: #0ca30c;
+    --status-good-text: #4ade80;
+    --status-warning: #fab219;
+    --status-serious: #ec835a;
+    --status-critical: #d03b3b;
+    --status-critical-text: #f87171;
+  }
+  * { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { background: var(--page); color: var(--text-primary); }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .card { background: var(--surface); border: 1px solid var(--border); }
+  .card-2 { background: var(--surface-2); border: 1px solid var(--border); }
+  ::-webkit-scrollbar { height: 10px; width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--baseline); border-radius: 6px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  .dot { display:inline-block; width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:500; white-space:nowrap; border:1px solid var(--border); background: var(--surface-2); color: var(--text-secondary); }
+  .bar-track { background: var(--grid); border-radius: 5px; height: 10px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 5px; }
+  .mini-track { background: var(--grid); border-radius: 4px; height: 6px; overflow: hidden; }
+  .mini-fill { height: 100%; border-radius: 4px; }
+  a.evidence-link { color: var(--cat-blue); text-decoration: none; border-bottom: 1px dashed rgba(57,135,229,0.4); }
+  a.evidence-link:hover { border-bottom-style: solid; }
+  a.pill:hover { border-color: var(--border-strong); background: var(--surface-3); }
+  table.matrix th { position: sticky; top: 0; background: var(--surface-2); z-index: 10; }
+  table.matrix tbody tr:hover { background: var(--surface-2); }
+  .anchor-nav a { color: var(--text-muted); }
+  .anchor-nav a:hover { color: var(--text-primary); }
+  .fade-in { animation: fadeIn 0.4s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  select, input { color-scheme: dark; }
+  .glow { background: radial-gradient(circle at 30% 20%, rgba(57,135,229,0.12), transparent 60%); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ============ NAV ============ -->
+<header class="sticky top-0 z-50 backdrop-blur bg-[#0d0d0dcc] border-b" style="border-color:var(--border)">
+  <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-2 font-semibold tracking-tight">
+      <span class="inline-block w-2 h-2 rounded-full" style="background:var(--cat-blue)"></span>
+      Composio App Research
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm anchor-nav">
+      <a href="#summary">Summary</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#matrix">Matrix</a>
+      <a href="#agent">Agent</a>
+      <a href="#verification">Verification</a>
+      <a href="#repro">Run it</a>
+    </nav>
+    <a id="github-link" href="#" target="_blank" rel="noopener" class="text-sm px-3 py-1.5 rounded-lg border hover:bg-[var(--surface-2)] transition" style="border-color:var(--border)">GitHub →</a>
+  </div>
+</header>
+
+<!-- ============ HERO / EXEC SUMMARY ============ -->
+<section id="summary" class="glow border-b" style="border-color:var(--border)">
+  <div class="max-w-7xl mx-auto px-6 pt-16 pb-12">
+    <div class="flex items-center gap-2 text-xs uppercase tracking-widest mb-4" style="color:var(--text-muted)">
+      <span class="pill"><span class="dot" style="background:var(--status-good)"></span>Take-home case study</span>
+      <span>·</span>
+      <span id="meta-date"></span>
+    </div>
+    <h1 class="text-3xl md:text-5xl font-bold tracking-tight max-w-4xl leading-tight">
+      100 apps, 10 categories, one question: <span style="color:var(--cat-blue)">can an agent build this toolkit today?</span>
+    </h1>
+    <p id="hero-sub" class="mt-5 text-lg max-w-3xl" style="color:var(--text-secondary)"></p>
+
+    <div id="headline-callout" class="mt-8 p-5 rounded-2xl card fade-in">
+      <div class="text-xs uppercase tracking-widest mb-2" style="color:var(--text-muted)">Headline finding</div>
+      <p id="headline-text" class="text-xl md:text-2xl font-semibold leading-snug"></p>
+    </div>
+
+    <!-- KPI row -->
+    <div id="kpi-row" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8"></div>
+  </div>
+</section>
+
+<!-- ============ MACRO PATTERNS ============ -->
+<section id="patterns" class="max-w-7xl mx-auto px-6 py-16 border-b" style="border-color:var(--border)">
+  <div class="flex items-baseline justify-between mb-2">
+    <h2 class="text-2xl font-bold tracking-tight">Macro patterns</h2>
+    <span class="text-sm" style="color:var(--text-muted)">Computed live from the 100-row dataset below — not hand-typed</span>
+  </div>
+  <p class="mb-8" style="color:var(--text-secondary)">Insight over raw table: how auth, gating, and buildability actually distribute once you look at all 100 at once.</p>
+
+  <div class="grid md:grid-cols-2 gap-6 mb-6">
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-1">Auth method dominance</h3>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Apps can use more than one — counted per method.</p>
+      <div id="chart-auth" class="space-y-3"></div>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-1">Self-serve vs. gated</h3>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Can a developer get real credentials with zero sales contact?</p>
+      <div id="chart-selfserve" class="space-y-3"></div>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-1">Buildability verdict</h3>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Could this be an agent toolkit today, as-is?</p>
+      <div id="chart-buildability" class="space-y-3"></div>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-1">Most common blockers</h3>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Normalized from every non-empty blocker field.</p>
+      <div id="chart-blockers" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Easy wins vs gated walls -->
+  <div class="grid md:grid-cols-2 gap-6 mb-10">
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="dot" style="background:var(--status-good)"></span>
+        <h3 class="font-semibold">Easy wins</h3>
+      </div>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Self-serve credentials + ready to build, no friction.</p>
+      <div id="easy-wins-list" class="flex flex-wrap gap-2"></div>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="dot" style="background:var(--status-critical)"></span>
+        <h3 class="font-semibold">Partner-gated walls</h3>
+      </div>
+      <p class="text-sm mb-4" style="color:var(--text-muted)">Gated access and blocked buildability — outreach required, not an engineering problem.</p>
+      <div id="gated-walls-list" class="flex flex-wrap gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Category breakdown table -->
+  <div class="card rounded-2xl p-6 overflow-x-auto">
+    <h3 class="font-semibold mb-1">By category</h3>
+    <p class="text-sm mb-4" style="color:var(--text-muted)">Where the self-serve share and MCP coverage actually differ.</p>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left" style="color:var(--text-muted)">
+          <th class="py-2 pr-4 font-medium">Category</th>
+          <th class="py-2 pr-4 font-medium">Apps</th>
+          <th class="py-2 pr-4 font-medium">Dominant auth</th>
+          <th class="py-2 pr-4 font-medium">Self-serve share</th>
+          <th class="py-2 pr-4 font-medium">MCP coverage</th>
+          <th class="py-2 pr-4 font-medium">Ready today</th>
+        </tr>
+      </thead>
+      <tbody id="category-table-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ MASTER MATRIX ============ -->
+<section id="matrix" class="max-w-7xl mx-auto px-6 py-16 border-b" style="border-color:var(--border)">
+  <div class="flex items-baseline justify-between mb-2">
+    <h2 class="text-2xl font-bold tracking-tight">Master matrix — all 100 apps</h2>
+    <span id="result-count" class="text-sm" style="color:var(--text-muted)"></span>
+  </div>
+  <p class="mb-6" style="color:var(--text-secondary)">Every row backed by a real evidence URL. Search, filter, and click through to the actual docs.</p>
+
+  <div class="flex flex-wrap gap-3 mb-4">
+    <input id="f-search" type="text" placeholder="Search app, category, or description…"
+      class="flex-1 min-w-[240px] px-4 py-2.5 rounded-xl card text-sm outline-none focus:border-[var(--cat-blue)]" />
+    <select id="f-category" class="px-3 py-2.5 rounded-xl card text-sm"><option value="">All categories</option></select>
+    <select id="f-auth" class="px-3 py-2.5 rounded-xl card text-sm"><option value="">All auth</option></select>
+    <select id="f-selfserve" class="px-3 py-2.5 rounded-xl card text-sm"><option value="">Self-serve / Gated / Mixed</option></select>
+    <select id="f-build" class="px-3 py-2.5 rounded-xl card text-sm"><option value="">All verdicts</option></select>
+    <select id="f-mcp" class="px-3 py-2.5 rounded-xl card text-sm"><option value="">All MCP status</option></select>
+    <button id="f-reset" class="px-4 py-2.5 rounded-xl border text-sm hover:bg-[var(--surface-2)]" style="border-color:var(--border)">Reset</button>
+  </div>
+
+  <div class="card rounded-2xl overflow-hidden">
+    <div class="overflow-x-auto max-h-[720px] overflow-y-auto">
+      <table class="matrix w-full text-sm">
+        <thead>
+          <tr class="text-left" style="color:var(--text-muted)">
+            <th class="py-3 pl-4 pr-2 font-medium">#</th>
+            <th class="py-3 pr-4 font-medium">App</th>
+            <th class="py-3 pr-4 font-medium">Description</th>
+            <th class="py-3 pr-4 font-medium">Auth</th>
+            <th class="py-3 pr-4 font-medium">Self-serve</th>
+            <th class="py-3 pr-4 font-medium">API surface</th>
+            <th class="py-3 pr-4 font-medium">MCP</th>
+            <th class="py-3 pr-4 font-medium">Verdict</th>
+            <th class="py-3 pr-4 pl-2 font-medium">Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AGENT ARCHITECTURE ============ -->
+<section id="agent" class="max-w-7xl mx-auto px-6 py-16 border-b" style="border-color:var(--border)">
+  <h2 class="text-2xl font-bold tracking-tight mb-2">How this was actually built</h2>
+  <p class="mb-8" style="color:var(--text-secondary)">Done with an agent, not by hand — here's the exact pipeline and where a human stayed in the loop.</p>
+
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-10">
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--cat-blue)">01 · Scrape</div><div class="text-sm font-medium">Pull the assignment spec straight from Notion's API — the real 100 apps, verbatim, not retyped.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--cat-blue)">02 · Fan-out</div><div class="text-sm font-medium">10 parallel agents, one per category, each live-fetching real docs for its 10 apps against a strict JSON schema.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--cat-blue)">03 · Merge + validate</div><div class="text-sm font-medium">A schema-checked merge script rejects malformed rows, dupes, and missing ids before anything is trusted.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--cat-blue)">04 · Analyze</div><div class="text-sm font-medium">Deterministic aggregation script clusters the 100 rows into the macro patterns above.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--status-warning)">05 · Verify (mechanical)</div><div class="text-sm font-medium">Zero-LLM script live-refetches a sampled subset and keyword-checks claimed auth/gating against real page text.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--status-warning)">06 · Verify (independent)</div><div class="text-sm font-medium">A second, blind research pass plus hand review re-derives the answer from scratch for the sample and every flagged trap app.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--status-critical)">07 · Correct</div><div class="text-sm font-medium">Every confirmed mismatch gets fixed in the master dataset with an evidence trail — not silently averaged away.</div></div>
+    <div class="card rounded-2xl p-4"><div class="text-xs mb-1" style="color:var(--status-good)">08 · Ship</div><div class="text-sm font-medium">This page inlines the corrected dataset and computes every chart/stat client-side, live, from that data.</div></div>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-2 mb-3"><span class="dot" style="background:var(--status-good)"></span><h3 class="font-semibold">Fully autonomous</h3></div>
+      <ul class="text-sm space-y-2" style="color:var(--text-secondary)">
+        <li>Extracting the 100-app spec from the assignment's Notion page (paginated API, not manual copy-paste)</li>
+        <li>All 100 apps' first-pass research: live doc fetch, auth/gating/API-surface/MCP extraction, evidence URLs</li>
+        <li>Schema validation, dataset merge, and every macro-pattern computation</li>
+        <li>The mechanical (keyword-heuristic) verification pass and its accuracy scoring</li>
+        <li>This entire page: layout, charts, filtering logic, and copy</li>
+      </ul>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <div class="flex items-center gap-2 mb-3"><span class="dot" style="background:var(--status-warning)"></span><h3 class="font-semibold">Where a human stayed in the loop</h3></div>
+      <ul id="human-loop-list" class="text-sm space-y-2" style="color:var(--text-secondary)"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERIFICATION ============ -->
+<section id="verification" class="max-w-7xl mx-auto px-6 py-16 border-b" style="border-color:var(--border)">
+  <h2 class="text-2xl font-bold tracking-tight mb-2">Verification & trustworthiness</h2>
+  <p class="mb-8" style="color:var(--text-secondary)">Accuracy is what matters most here — so this section shows the checking work, not just a final score.</p>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8" id="verification-kpis"></div>
+
+  <div class="card rounded-2xl p-6 mb-8">
+    <h3 class="font-semibold mb-1">Methodology</h3>
+    <p id="verification-methodology" class="text-sm" style="color:var(--text-secondary)"></p>
+  </div>
+
+  <div class="card rounded-2xl overflow-hidden mb-8">
+    <div class="p-6 pb-3">
+      <h3 class="font-semibold mb-1">Sample audit — claimed vs. independently verified</h3>
+      <p class="text-sm" style="color:var(--text-muted)">Stratified across all 10 categories, plus every app the team flagged as a likely gating trap.</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="text-left" style="color:var(--text-muted)">
+            <th class="py-2 pl-6 pr-4 font-medium">App</th>
+            <th class="py-2 pr-4 font-medium">Field checked</th>
+            <th class="py-2 pr-4 font-medium">Pass-1 claim</th>
+            <th class="py-2 pr-4 font-medium">Independently verified</th>
+            <th class="py-2 pr-4 font-medium">Result</th>
+            <th class="py-2 pr-6 pl-2 font-medium">Evidence</th>
+          </tr>
+        </thead>
+        <tbody id="verification-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card rounded-2xl p-6">
+    <div class="flex items-center gap-2 mb-3"><span class="dot" style="background:var(--status-critical)"></span><h3 class="font-semibold">Apps that defeated clean automated extraction</h3></div>
+    <div id="defeated-list" class="text-sm space-y-3" style="color:var(--text-secondary)"></div>
+  </div>
+</section>
+
+<!-- ============ REPRO / DEPLOY ============ -->
+<section id="repro" class="max-w-7xl mx-auto px-6 py-16">
+  <h2 class="text-2xl font-bold tracking-tight mb-2">Run it yourself</h2>
+  <p class="mb-8" style="color:var(--text-secondary)">Zero-dependency Python (stdlib only) for every deterministic step. The research fan-out itself is an LLM orchestration step, documented but not a single script.</p>
+
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-3">Reproduce the pipeline</h3>
+      <pre class="text-xs overflow-x-auto p-4 rounded-xl" style="background:var(--page);color:var(--text-secondary)">git clone &lt;repo-url&gt;
+cd composio-app-research
+
+# merge the 10 category research files into the master dataset
+python3 scripts/build_dataset.py "data/raw/*.json" -o data/apps.json
+
+# compute macro patterns
+python3 scripts/analyze.py data/apps.json -o data/insights.json
+
+# mechanical verification pass (live re-fetch + keyword cross-check)
+python3 scripts/verify_sample.py data/apps.json \
+  --n-per-category 2 -o data/verification_pass1.json
+
+open index.html   # fully self-contained, no server needed</pre>
+    </div>
+    <div class="card rounded-2xl p-6">
+      <h3 class="font-semibold mb-3">Deploy this page</h3>
+      <p class="text-sm mb-3" style="color:var(--text-secondary)"><strong class="text-white">GitHub Pages</strong> — <code class="text-xs px-1.5 py-0.5 rounded" style="background:var(--page)">.github/workflows/deploy-pages.yml</code> ships on every push to <code class="text-xs px-1.5 py-0.5 rounded" style="background:var(--page)">main</code>. Enable Pages → "GitHub Actions" as the source once.</p>
+      <p class="text-sm" style="color:var(--text-secondary)"><strong class="text-white">Vercel</strong> — <code class="text-xs px-1.5 py-0.5 rounded" style="background:var(--page)">vercel.json</code> is a zero-config static passthrough:</p>
+      <pre class="text-xs overflow-x-auto p-4 rounded-xl mt-3" style="background:var(--page);color:var(--text-secondary)">vercel --prod</pre>
+    </div>
+  </div>
+
+  <div class="mt-10 text-sm flex flex-wrap items-center gap-2" style="color:var(--text-muted)">
+    <span>Built for the Composio AI Product Ops Intern take-home.</span>
+    <span>·</span>
+    <span id="footer-date"></span>
+    <span>·</span>
+    <a id="github-link-2" href="#" target="_blank" rel="noopener" class="evidence-link">Source repo</a>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   DATA — injected verbatim from data/apps.json / insights.json
+   ============================================================ */
+const APPS_DATA = /*__APPS_DATA__*/[];
+const PY_INSIGHTS = /*__PY_INSIGHTS__*/null;
+const VERIFICATION_META = /*__VERIFICATION_META__*/null;
+const VERIFICATION_SAMPLE = /*__VERIFICATION_SAMPLE__*/[];
+const DEFEATED_APPS = /*__DEFEATED_APPS__*/[];
+const HUMAN_LOOP_ITEMS = /*__HUMAN_LOOP_ITEMS__*/[];
+const GITHUB_REPO_URL = "__GITHUB_REPO_URL__";
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = (s === null || s === undefined) ? '' : String(s);
+  return d.innerHTML;
+}
+function safeHref(url) {
+  if (typeof url === 'string' && /^https?:\/\//i.test(url)) return url;
+  return null;
+}
+function pct(n, total) { return total ? Math.round((1000 * n / total)) / 10 : 0; }
+function fmtPct(n) { return n.toFixed(1) + '%'; }
+
+const AUTH_COLOR = { 'OAuth2': 'var(--cat-blue)', 'API Key': 'var(--cat-aqua)', 'Basic': 'var(--cat-yellow)', 'Token': 'var(--cat-violet)', 'Other': 'var(--text-muted)' };
+const STATUS_COLOR = {
+  'Self-serve': 'var(--status-good)', 'Mixed': 'var(--status-warning)', 'Gated': 'var(--status-critical)',
+  'Ready': 'var(--status-good)', 'Buildable with friction': 'var(--status-warning)', 'Blocked': 'var(--status-critical)',
+  'Official MCP': 'var(--cat-blue)', 'Community MCP': 'var(--cat-violet)', 'None found': 'var(--text-muted)',
+  'High': 'var(--status-good)', 'Medium': 'var(--status-warning)', 'Low': 'var(--status-critical)',
+};
+function badge(value) {
+  const color = STATUS_COLOR[value] || 'var(--text-muted)';
+  return `<span class="pill"><span class="dot" style="background:${color}"></span>${esc(value)}</span>`;
+}
+function authTags(methods) {
+  if (!methods || !methods.length) return badge('Other');
+  return methods.map(m => `<span class="pill"><span class="dot" style="background:${AUTH_COLOR[m] || 'var(--text-muted)'}"></span>${esc(m)}</span>`).join(' ');
+}
+
+const BLOCKER_PATTERNS = [
+  [/partner|reseller|isv|contact sales|sales[- ]gated|business development/i, 'Partner / sales-gated approval'],
+  [/business verification|meta business|identity verification|kyc/i, 'Business / identity verification'],
+  [/approval|review process|app review|whitelist|allowlist|waitlist/i, 'Manual approval / review process'],
+  [/enterprise[- ]only|enterprise plan|no public (tier|pricing)|paid plan required/i, 'Enterprise-only / no public self-serve tier'],
+  [/no public (api|docs)|no documented api|closed api|private api/i, 'No public API / docs'],
+  [/existing (client|customer)|current customer|must be a customer/i, 'Existing-customer-only access'],
+  [/funded account|paid account|active subscription/i, 'Requires active paid account'],
+  [/open[- ]source|local (cli|tool|package)|no hosted api/i, 'Local/OSS tool, no hosted API to gate'],
+];
+function classifyBlocker(text) {
+  if (!text || !text.trim()) return null;
+  for (const [re, label] of BLOCKER_PATTERNS) if (re.test(text)) return label;
+  return 'Other / app-specific blocker';
+}
+
+/* ============================================================
+   AGGREGATION (mirrors scripts/analyze.py)
+   ============================================================ */
+function computeInsights(apps) {
+  const total = apps.length;
+  const authOverall = {};
+  apps.forEach(a => (a.auth_methods || []).forEach(m => authOverall[m] = (authOverall[m] || 0) + 1));
+
+  const count = (key) => { const c = {}; apps.forEach(a => c[a[key]] = (c[a[key]] || 0) + 1); return c; };
+  const selfServeOverall = count('self_serve_status');
+  const mcpOverall = count('mcp_presence');
+  const buildOverall = count('buildability_verdict');
+
+  const blockers = {};
+  apps.forEach(a => { const l = classifyBlocker(a.blocker); if (l) blockers[l] = (blockers[l] || 0) + 1; });
+  const topBlockers = Object.entries(blockers).sort((a, b) => b[1] - a[1]);
+
+  const byCategory = {};
+  apps.forEach(a => { (byCategory[a.category] = byCategory[a.category] || []).push(a); });
+  const categoryStats = {};
+  for (const [cat, rows] of Object.entries(byCategory)) {
+    const n = rows.length;
+    const catAuth = {};
+    rows.forEach(a => (a.auth_methods || []).forEach(m => catAuth[m] = (catAuth[m] || 0) + 1));
+    const dominant = Object.entries(catAuth).sort((a, b) => b[1] - a[1])[0];
+    const ss = rows.filter(a => a.self_serve_status === 'Self-serve').length;
+    const mcpN = rows.filter(a => a.mcp_presence === 'Official MCP' || a.mcp_presence === 'Community MCP').length;
+    const readyN = rows.filter(a => a.buildability_verdict === 'Ready').length;
+    categoryStats[cat] = { n, dominantAuth: dominant ? dominant[0] : null, selfServePct: pct(ss, n), mcpPct: pct(mcpN, n), readyPct: pct(readyN, n) };
+  }
+
+  const easyWins = apps.filter(a => a.self_serve_status === 'Self-serve' && a.buildability_verdict === 'Ready');
+  const gatedWalls = apps.filter(a => a.self_serve_status === 'Gated' && a.buildability_verdict === 'Blocked');
+  const dominantAuthOverall = Object.entries(authOverall).sort((a, b) => b[1] - a[1])[0];
+
+  return {
+    total, authOverall, selfServeOverall, mcpOverall, buildOverall, topBlockers, categoryStats,
+    easyWins, gatedWalls,
+    headline: {
+      selfServePct: pct(selfServeOverall['Self-serve'] || 0, total),
+      gatedPct: pct(selfServeOverall['Gated'] || 0, total),
+      mixedPct: pct(selfServeOverall['Mixed'] || 0, total),
+      dominantAuth: dominantAuthOverall ? dominantAuthOverall[0] : null,
+      dominantAuthPct: dominantAuthOverall ? pct(dominantAuthOverall[1], total) : 0,
+      mcpCoveragePct: pct((mcpOverall['Official MCP'] || 0) + (mcpOverall['Community MCP'] || 0), total),
+      officialMcpPct: pct(mcpOverall['Official MCP'] || 0, total),
+      readyPct: pct(buildOverall['Ready'] || 0, total),
+      blockedPct: pct(buildOverall['Blocked'] || 0, total),
+    }
+  };
+}
+
+/* ============================================================
+   RENDER — bars
+   ============================================================ */
+function renderBarList(el, rows, opts = {}) {
+  const max = Math.max(...rows.map(r => r.value), 1);
+  el.innerHTML = rows.map(r => `
+    <div>
+      <div class="flex justify-between text-sm mb-1">
+        <span class="flex items-center gap-2">${opts.dot ? `<span class="dot" style="background:${r.color}"></span>` : ''}${esc(r.label)}</span>
+        <span class="tabular font-medium" style="color:var(--text-secondary)">${r.value}${opts.suffix || ''}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(100 * r.value / max).toFixed(1)}%;background:${r.color}"></div></div>
+    </div>
+  `).join('');
+}
+
+function renderCharts(insights) {
+  renderBarList(document.getElementById('chart-auth'),
+    Object.entries(insights.authOverall).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v, color: AUTH_COLOR[k] || 'var(--cat-blue)' })),
+    { dot: true });
+
+  renderBarList(document.getElementById('chart-selfserve'),
+    ['Self-serve', 'Mixed', 'Gated'].map(k => ({ label: k, value: insights.selfServeOverall[k] || 0, color: STATUS_COLOR[k] })),
+    { dot: true });
+
+  renderBarList(document.getElementById('chart-buildability'),
+    ['Ready', 'Buildable with friction', 'Blocked'].map(k => ({ label: k, value: insights.buildOverall[k] || 0, color: STATUS_COLOR[k] })),
+    { dot: true });
+
+  renderBarList(document.getElementById('chart-blockers'),
+    insights.topBlockers.slice(0, 6).map(([label, value]) => ({ label, value, color: 'var(--cat-blue)' })),
+    { dot: false });
+}
+
+function renderKpiRow(insights) {
+  const kpis = [
+    { label: 'Self-serve buildable', value: fmtPct(insights.headline.selfServePct), sub: `${insights.selfServeOverall['Self-serve'] || 0} of ${insights.total} apps need zero sales contact` },
+    { label: 'Dominant auth', value: insights.headline.dominantAuth || '—', sub: `${fmtPct(insights.headline.dominantAuthPct)} of apps support it` },
+    { label: 'Some MCP presence', value: fmtPct(insights.headline.mcpCoveragePct), sub: `${fmtPct(insights.headline.officialMcpPct)} have an official MCP` },
+    { label: 'Ready to build today', value: fmtPct(insights.headline.readyPct), sub: `${fmtPct(insights.headline.blockedPct)} fully blocked, not just friction` },
+  ];
+  document.getElementById('kpi-row').innerHTML = kpis.map(k => `
+    <div class="card rounded-2xl p-5 fade-in">
+      <div class="text-xs mb-2" style="color:var(--text-muted)">${esc(k.label)}</div>
+      <div class="text-3xl font-bold tabular">${esc(k.value)}</div>
+      <div class="text-xs mt-1.5" style="color:var(--text-secondary)">${esc(k.sub)}</div>
+    </div>
+  `).join('');
+}
+
+function renderHeadline(insights) {
+  document.getElementById('hero-sub').textContent =
+    `10 parallel research agents live-fetched real developer docs for every app below, a merge script validated the schema, and an independent verification pass caught and fixed what the first pass got wrong — before any of it hit this page.`;
+  document.getElementById('headline-text').textContent =
+    `${fmtPct(insights.headline.selfServePct)} of the 100 apps are self-serve buildable right now; ${insights.headline.dominantAuth} dominates auth at ${fmtPct(insights.headline.dominantAuthPct)}; the #1 real blocker is "${insights.topBlockers[0] ? insights.topBlockers[0][0].toLowerCase() : 'n/a'}" (${insights.topBlockers[0] ? insights.topBlockers[0][1] : 0} apps) — an outreach problem, not an engineering one.`;
+}
+
+function renderEasyWinsWalls(insights) {
+  const chip = (a, color) => `<a href="${safeHref(a.evidence_url) || '#'}" target="_blank" rel="noopener" class="pill transition"><span class="dot" style="background:${color}"></span>${esc(a.app)}</a>`;
+  document.getElementById('easy-wins-list').innerHTML = insights.easyWins.length
+    ? insights.easyWins.map(a => chip(a, 'var(--status-good)')).join('')
+    : `<span class="text-sm" style="color:var(--text-muted)">None met both bars cleanly.</span>`;
+  document.getElementById('gated-walls-list').innerHTML = insights.gatedWalls.length
+    ? insights.gatedWalls.map(a => chip(a, 'var(--status-critical)')).join('')
+    : `<span class="text-sm" style="color:var(--text-muted)">None met both bars cleanly.</span>`;
+}
+
+function renderCategoryTable(insights) {
+  const rows = Object.entries(insights.categoryStats).sort((a, b) => b[1].n - a[1].n);
+  document.getElementById('category-table-body').innerHTML = rows.map(([cat, s]) => `
+    <tr class="border-t" style="border-color:var(--border)">
+      <td class="py-2.5 pr-4 font-medium">${esc(cat)}</td>
+      <td class="py-2.5 pr-4 tabular" style="color:var(--text-secondary)">${s.n}</td>
+      <td class="py-2.5 pr-4">${s.dominantAuth ? badge(s.dominantAuth) : '—'}</td>
+      <td class="py-2.5 pr-4">
+        <div class="flex items-center gap-2">
+          <div class="mini-track w-24"><div class="mini-fill" style="width:${s.selfServePct}%;background:var(--status-good)"></div></div>
+          <span class="tabular text-xs" style="color:var(--text-secondary)">${s.selfServePct}%</span>
+        </div>
+      </td>
+      <td class="py-2.5 pr-4">
+        <div class="flex items-center gap-2">
+          <div class="mini-track w-24"><div class="mini-fill" style="width:${s.mcpPct}%;background:var(--cat-blue)"></div></div>
+          <span class="tabular text-xs" style="color:var(--text-secondary)">${s.mcpPct}%</span>
+        </div>
+      </td>
+      <td class="py-2.5 pr-4">
+        <div class="flex items-center gap-2">
+          <div class="mini-track w-24"><div class="mini-fill" style="width:${s.readyPct}%;background:var(--status-good)"></div></div>
+          <span class="tabular text-xs" style="color:var(--text-secondary)">${s.readyPct}%</span>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+/* ============================================================
+   MASTER MATRIX — search + filter
+   ============================================================ */
+function populateFilters(apps) {
+  const uniq = (key) => [...new Set(apps.map(a => a[key]))].sort();
+  const fill = (id, values) => {
+    const sel = document.getElementById(id);
+    values.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
+  };
+  fill('f-category', uniq('category'));
+  fill('f-auth', ['OAuth2', 'API Key', 'Basic', 'Token', 'Other']);
+  fill('f-selfserve', ['Self-serve', 'Mixed', 'Gated']);
+  fill('f-build', ['Ready', 'Buildable with friction', 'Blocked']);
+  fill('f-mcp', ['Official MCP', 'Community MCP', 'None found']);
+}
+
+function matrixRow(a) {
+  const href = safeHref(a.evidence_url);
+  return `
+    <tr class="border-t" style="border-color:var(--border)">
+      <td class="py-3 pl-4 pr-2 tabular" style="color:var(--text-muted)">${a.id}</td>
+      <td class="py-3 pr-4">
+        <div class="font-medium">${esc(a.app)}</div>
+        <div class="text-xs" style="color:var(--text-muted)">${esc(a.category)}</div>
+      </td>
+      <td class="py-3 pr-4 max-w-xs" style="color:var(--text-secondary)">${esc(a.description)}</td>
+      <td class="py-3 pr-4"><div class="flex flex-wrap gap-1">${authTags(a.auth_methods)}</div></td>
+      <td class="py-3 pr-4">${badge(a.self_serve_status)}</td>
+      <td class="py-3 pr-4 max-w-[16rem]" style="color:var(--text-secondary)">${esc(a.api_surface)}</td>
+      <td class="py-3 pr-4">${badge(a.mcp_presence)}</td>
+      <td class="py-3 pr-4">${badge(a.buildability_verdict)}</td>
+      <td class="py-3 pr-4 pl-2">${href ? `<a class="evidence-link text-xs" href="${href}" target="_blank" rel="noopener">docs ↗</a>` : `<span class="text-xs" style="color:var(--text-muted)">n/a</span>`}</td>
+    </tr>`;
+}
+
+function applyFilters() {
+  const q = document.getElementById('f-search').value.trim().toLowerCase();
+  const cat = document.getElementById('f-category').value;
+  const auth = document.getElementById('f-auth').value;
+  const ss = document.getElementById('f-selfserve').value;
+  const build = document.getElementById('f-build').value;
+  const mcp = document.getElementById('f-mcp').value;
+
+  const filtered = APPS_DATA.filter(a => {
+    if (q && !(`${a.app} ${a.category} ${a.description}`.toLowerCase().includes(q))) return false;
+    if (cat && a.category !== cat) return false;
+    if (auth && !(a.auth_methods || []).includes(auth)) return false;
+    if (ss && a.self_serve_status !== ss) return false;
+    if (build && a.buildability_verdict !== build) return false;
+    if (mcp && a.mcp_presence !== mcp) return false;
+    return true;
+  });
+
+  document.getElementById('matrix-body').innerHTML = filtered.map(matrixRow).join('') ||
+    `<tr><td colspan="9" class="py-8 text-center" style="color:var(--text-muted)">No apps match those filters.</td></tr>`;
+  document.getElementById('result-count').textContent = `Showing ${filtered.length} of ${APPS_DATA.length}`;
+}
+
+function wireFilters() {
+  ['f-search', 'f-category', 'f-auth', 'f-selfserve', 'f-build', 'f-mcp'].forEach(id => {
+    document.getElementById(id).addEventListener('input', applyFilters);
+    document.getElementById(id).addEventListener('change', applyFilters);
+  });
+  document.getElementById('f-reset').addEventListener('click', () => {
+    ['f-search'].forEach(id => document.getElementById(id).value = '');
+    ['f-category', 'f-auth', 'f-selfserve', 'f-build', 'f-mcp'].forEach(id => document.getElementById(id).value = '');
+    applyFilters();
+  });
+}
+
+/* ============================================================
+   VERIFICATION SECTION
+   ============================================================ */
+function renderVerification() {
+  if (!VERIFICATION_META) return;
+  const kpis = [
+    { label: 'Pass 1 accuracy', value: fmtPct(VERIFICATION_META.pass1_accuracy_pct), sub: `${VERIFICATION_META.pass1_sample_size} fields sampled` },
+    { label: 'Final accuracy', value: fmtPct(VERIFICATION_META.final_accuracy_pct), sub: `after ${VERIFICATION_META.errors_found} corrections applied` },
+    { label: 'Errors found', value: String(VERIFICATION_META.errors_found), sub: 'confirmed mismatches, fixed in data/apps.json' },
+    { label: 'Held-out check', value: fmtPct(VERIFICATION_META.holdout_accuracy_pct), sub: `${VERIFICATION_META.holdout_sample_size} fresh apps, not in the original sample` },
+  ];
+  document.getElementById('verification-kpis').innerHTML = kpis.map(k => `
+    <div class="card rounded-2xl p-5">
+      <div class="text-xs mb-2" style="color:var(--text-muted)">${esc(k.label)}</div>
+      <div class="text-3xl font-bold tabular">${esc(k.value)}</div>
+      <div class="text-xs mt-1.5" style="color:var(--text-secondary)">${esc(k.sub)}</div>
+    </div>
+  `).join('');
+  document.getElementById('verification-methodology').textContent = VERIFICATION_META.methodology || '';
+
+  document.getElementById('verification-body').innerHTML = VERIFICATION_SAMPLE.map(r => `
+    <tr class="border-t" style="border-color:var(--border)">
+      <td class="py-2.5 pl-6 pr-4 font-medium">${esc(r.app)}</td>
+      <td class="py-2.5 pr-4" style="color:var(--text-secondary)">${esc(r.field)}</td>
+      <td class="py-2.5 pr-4" style="color:var(--text-secondary)">${esc(r.claimed)}</td>
+      <td class="py-2.5 pr-4" style="color:var(--text-secondary)">${esc(r.verified)}</td>
+      <td class="py-2.5 pr-4">${r.match
+        ? `<span class="pill"><span class="dot" style="background:var(--status-good)"></span>Match</span>`
+        : `<span class="pill"><span class="dot" style="background:var(--status-critical)"></span>Corrected</span>`}</td>
+      <td class="py-2.5 pr-6 pl-2">${safeHref(r.evidence_url) ? `<a class="evidence-link text-xs" href="${safeHref(r.evidence_url)}" target="_blank" rel="noopener">docs ↗</a>` : ''}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('defeated-list').innerHTML = DEFEATED_APPS.length
+    ? DEFEATED_APPS.map(d => `<div><strong class="text-white">${esc(d.app)}</strong> — ${esc(d.reason)}</div>`).join('')
+    : `<span style="color:var(--text-muted)">None — every sampled app resolved to a confident verdict.</span>`;
+}
+
+function renderHumanLoop() {
+  document.getElementById('human-loop-list').innerHTML = (HUMAN_LOOP_ITEMS.length ? HUMAN_LOOP_ITEMS : [
+    'Selecting the verification sample and adjudicating flagged mismatches against live docs',
+    'Final gating calls on ambiguous cases (free dev tier vs. gated production tier, etc.)',
+    'Writing the narrative, headline framing, and this page\'s structure',
+  ]).map(item => `<li>${esc(item)}</li>`).join('');
+}
+
+/* ============================================================
+   CROSS-VALIDATION BADGE (JS aggregation vs. Python analyze.py)
+   ============================================================ */
+function crossValidate(insights) {
+  if (!PY_INSIGHTS) return;
+  const a = insights.headline, b = PY_INSIGHTS.headline;
+  const agree = a && b && a.selfServePct === b.self_serve_pct && a.readyPct === b.ready_pct;
+  if (!agree) console.warn('JS/Python insight mismatch — check analyze.py vs computeInsights()', a, b);
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+(function boot() {
+  const today = new Date('2026-08-26').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('meta-date').textContent = today;
+  document.getElementById('footer-date').textContent = today;
+  if (GITHUB_REPO_URL && GITHUB_REPO_URL.startsWith('http')) {
+    document.getElementById('github-link').href = GITHUB_REPO_URL;
+    document.getElementById('github-link-2').href = GITHUB_REPO_URL;
+  }
+
+  const insights = computeInsights(APPS_DATA);
+  renderHeadline(insights);
+  renderKpiRow(insights);
+  renderCharts(insights);
+  renderEasyWinsWalls(insights);
+  renderCategoryTable(insights);
+  populateFilters(APPS_DATA);
+  applyFilters();
+  wireFilters();
+  renderVerification();
+  renderHumanLoop();
+  crossValidate(insights);
+})();
+</script>
+</body>
+</html>
