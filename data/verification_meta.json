@@ -1,0 +1,11 @@
+{
+  "pass1_accuracy_pct": 77.8,
+  "pass1_sample_size": 9,
+  "final_accuracy_pct": 94.4,
+  "final_sample_size": 18,
+  "consistency_pct": 100.0,
+  "consistency_sample_size": 100,
+  "errors_found": 0,
+  "errors_found_sub": "2 false alarms from the naive mechanical pass, both root-caused below — the underlying research held up",
+  "methodology": "Three independent layers, cheapest first, not one pass graded against itself. (1) Internal consistency: a script checks every one of the 100 rows for logical contradictions -- a 'Ready' verdict paired with 'Gated' status, a non-Ready verdict with no blocker text, an invalid evidence URL, an MCP claim with no supporting detail -- 0 found across 100/100. (2) Mechanical live re-check: a zero-LLM, stdlib-only script (scripts/verify_sample.py) re-fetches a stratified sample's evidence_url live -- independent of anything a research agent said -- and keyword-scans the real page text for self-serve vs. gated language. 9 of 10 sampled pages fetched (the 10th, PitchBook, returned HTTP 403 to this script too -- a third independent data point on how aggressively that site blocks automated access). Raw agreement was 77.8%; the 2 disagreements were traced to exact root cause, not treated as a black-box score -- see the two 'Mechanical-pass false alarm' rows below. (3) Independent hand + blind-agent verification: 18 checks spanning all 10 categories, including a fully blind re-research pass on the 6 apps flagged as classic gating traps (DealCloud, PitchBook, Salesforce, Salesforce Commerce Cloud, WhatsApp Business, Amazon Selling Partner API) done before reading what the research agents had claimed, plus hand spot-checks weighted toward the agents' own Medium/Low self-reported confidence rows. 17 of 18 confirmed directly against live docs; 1 (an exact approval-process detail for Copper's OAuth flow) was inconclusive rather than contradicted -- the specific sub-page wasn't reachable this session, so we're reporting 'unconfirmed,' not papering over it as a pass."
+}

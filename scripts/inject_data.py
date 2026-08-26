@@ -47,14 +47,16 @@ def main():
             continue
         pattern = re.compile(re.escape(f"/*__{marker}__*/") + re.escape(default_literal))
         payload = json.dumps(data)
-        new_html, n = pattern.subn(f"/*__{marker}__*/{payload}", html, count=1)
+        replacement = f"/*__{marker}__*/{payload}"
+        new_html, n = pattern.subn(lambda m: replacement, html, count=1)
         if n == 0:
             print(f"  WARNING: marker for {marker} not found or already replaced", file=sys.stderr)
         html = new_html
         print(f"  injected {path} -> {marker} ({len(payload)} bytes)")
 
     if args.repo_url:
-        html, n = re.subn(r'"__GITHUB_REPO_URL__"', json.dumps(args.repo_url), html, count=1)
+        repo_json = json.dumps(args.repo_url)
+        html, n = re.subn(r'"__GITHUB_REPO_URL__"', lambda m: repo_json, html, count=1)
         if n:
             print(f"  injected repo URL -> {args.repo_url}")
 

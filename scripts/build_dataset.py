@@ -12,8 +12,27 @@ Usage:
 """
 import argparse
 import glob
+import html
 import json
 import sys
+
+STRING_FIELDS = [
+    "app", "category", "description", "self_serve_detail", "api_surface",
+    "mcp_detail", "blocker", "evidence_url", "research_notes",
+]
+LIST_STRING_FIELDS = ["auth_methods", "api_style"]
+
+
+def unescape_record(record):
+    """Research agents sometimes copy raw page text that still has HTML entities
+    (e.g. '&amp;' from a scraped page). Clean it up once here rather than per-file."""
+    for key in STRING_FIELDS:
+        if isinstance(record.get(key), str):
+            record[key] = html.unescape(record[key])
+    for key in LIST_STRING_FIELDS:
+        if isinstance(record.get(key), list):
+            record[key] = [html.unescape(v) if isinstance(v, str) else v for v in record[key]]
+    return record
 
 REQUIRED_KEYS = {
     "id", "app", "category", "description", "auth_methods", "self_serve_status",

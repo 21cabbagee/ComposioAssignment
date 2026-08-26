@@ -1,0 +1,8 @@
+[
+  "Choosing which apps to blind-verify before seeing any agent output — the 6 the team flagged as classic gating traps (DealCloud, PitchBook, Salesforce, Salesforce Commerce Cloud, WhatsApp Business, Amazon SP-API)",
+  "Writing the per-category skepticism instructions the 10 research agents worked from, including specific scrutiny notes for known-tricky apps in each batch",
+  "Tracing the 2 mechanical-verification false alarms (Vercel, NotebookLM) to their exact root cause in the underlying page text rather than trusting the raw agreement score",
+  "Designing and running the internal-consistency audit across all 100 rows, and deciding which contradictions would actually indicate a real error",
+  "Judging the final gating status on nuanced Mixed/Self-serve calls (e.g. Salesforce dev-org vs. ISV distribution) where the honest answer has two layers",
+  "Writing the narrative, headline framing, and every design decision on this page"
+]

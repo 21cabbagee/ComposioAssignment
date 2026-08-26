@@ -1,0 +1,553 @@
+{
+  "total_apps": 100,
+  "headline": {
+    "self_serve_pct": 62.0,
+    "gated_pct": 16.0,
+    "mixed_pct": 22.0,
+    "dominant_auth": "OAuth2",
+    "mcp_coverage_pct": 94.0,
+    "official_mcp_pct": 61.0,
+    "ready_pct": 60.0,
+    "blocked_pct": 9.0,
+    "easy_wins_count": 56,
+    "partner_gated_walls_count": 8
+  },
+  "auth_distribution_overall": {
+    "OAuth2": 67,
+    "Basic": 14,
+    "Token": 26,
+    "API Key": 64,
+    "Other": 13
+  },
+  "self_serve_distribution_overall": {
+    "Self-serve": 62,
+    "Mixed": 22,
+    "Gated": 16
+  },
+  "mcp_distribution_overall": {
+    "Official MCP": 61,
+    "Community MCP": 33,
+    "None found": 6
+  },
+  "buildability_distribution_overall": {
+    "Ready": 60,
+    "Buildable with friction": 31,
+    "Blocked": 9
+  },
+  "confidence_distribution_overall": {
+    "High": 75,
+    "Medium": 24,
+    "Low": 1
+  },
+  "top_blockers": [
+    [
+      "Other / app-specific blocker",
+      23
+    ],
+    [
+      "Partner / sales-gated approval",
+      6
+    ],
+    [
+      "No public API / docs",
+      4
+    ],
+    [
+      "Manual approval / review process",
+      3
+    ],
+    [
+      "Business / identity verification",
+      2
+    ],
+    [
+      "Local/OSS tool, no hosted API to gate",
+      2
+    ]
+  ],
+  "category_stats": {
+    "CRM and Sales": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "OAuth2": 10,
+        "Basic": 1,
+        "Token": 1,
+        "API Key": 8
+      },
+      "self_serve_pct": 80.0,
+      "gated_pct": 10.0,
+      "mixed_pct": 10.0,
+      "mcp_coverage_pct": 100.0,
+      "ready_pct": 70.0
+    },
+    "Support and Helpdesk": {
+      "n": 10,
+      "dominant_auth": "API Key",
+      "auth_distribution": {
+        "OAuth2": 7,
+        "API Key": 9,
+        "Basic": 4
+      },
+      "self_serve_pct": 70.0,
+      "gated_pct": 20.0,
+      "mixed_pct": 10.0,
+      "mcp_coverage_pct": 90.0,
+      "ready_pct": 60.0
+    },
+    "Communications and Messaging": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "OAuth2": 7,
+        "Token": 6,
+        "API Key": 6,
+        "Basic": 3,
+        "Other": 1
+      },
+      "self_serve_pct": 60.0,
+      "gated_pct": 0.0,
+      "mixed_pct": 40.0,
+      "mcp_coverage_pct": 100.0,
+      "ready_pct": 70.0
+    },
+    "Marketing, Ads, Email and Social": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "OAuth2": 8,
+        "Token": 2,
+        "API Key": 5
+      },
+      "self_serve_pct": 40.0,
+      "gated_pct": 20.0,
+      "mixed_pct": 40.0,
+      "mcp_coverage_pct": 100.0,
+      "ready_pct": 40.0
+    },
+    "Ecommerce": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "OAuth2": 8,
+        "Token": 6,
+        "API Key": 4,
+        "Basic": 1,
+        "Other": 3
+      },
+      "self_serve_pct": 40.0,
+      "gated_pct": 30.0,
+      "mixed_pct": 30.0,
+      "mcp_coverage_pct": 90.0,
+      "ready_pct": 40.0
+    },
+    "Data, SEO and Scraping": {
+      "n": 10,
+      "dominant_auth": "API Key",
+      "auth_distribution": {
+        "Basic": 2,
+        "API Key": 9,
+        "Other": 2
+      },
+      "self_serve_pct": 70.0,
+      "gated_pct": 10.0,
+      "mixed_pct": 20.0,
+      "mcp_coverage_pct": 90.0,
+      "ready_pct": 60.0
+    },
+    "Developer, Infra and Data platforms": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "Token": 7,
+        "OAuth2": 9,
+        "Basic": 2,
+        "API Key": 4,
+        "Other": 1
+      },
+      "self_serve_pct": 90.0,
+      "gated_pct": 0.0,
+      "mixed_pct": 10.0,
+      "mcp_coverage_pct": 100.0,
+      "ready_pct": 70.0
+    },
+    "Productivity and Project Management": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "API Key": 8,
+        "OAuth2": 9,
+        "Basic": 1,
+        "Token": 2
+      },
+      "self_serve_pct": 90.0,
+      "gated_pct": 10.0,
+      "mixed_pct": 0.0,
+      "mcp_coverage_pct": 100.0,
+      "ready_pct": 90.0
+    },
+    "Finance and Fintech": {
+      "n": 10,
+      "dominant_auth": "OAuth2",
+      "auth_distribution": {
+        "API Key": 5,
+        "OAuth2": 6,
+        "Other": 2,
+        "Token": 1
+      },
+      "self_serve_pct": 20.0,
+      "gated_pct": 40.0,
+      "mixed_pct": 40.0,
+      "mcp_coverage_pct": 90.0,
+      "ready_pct": 40.0
+    },
+    "AI, Research and Media-native": {
+      "n": 10,
+      "dominant_auth": "API Key",
+      "auth_distribution": {
+        "OAuth2": 3,
+        "API Key": 6,
+        "Other": 4,
+        "Token": 1
+      },
+      "self_serve_pct": 60.0,
+      "gated_pct": 20.0,
+      "mixed_pct": 20.0,
+      "mcp_coverage_pct": 80.0,
+      "ready_pct": 60.0
+    }
+  },
+  "easy_wins": [
+    {
+      "id": 1,
+      "app": "Salesforce",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 2,
+      "app": "HubSpot",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 3,
+      "app": "Pipedrive",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 4,
+      "app": "Attio",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 5,
+      "app": "Twenty",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 7,
+      "app": "Zoho CRM",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 8,
+      "app": "Close",
+      "category": "CRM and Sales"
+    },
+    {
+      "id": 12,
+      "app": "Intercom",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 13,
+      "app": "Freshdesk",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 14,
+      "app": "Front",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 17,
+      "app": "Plain",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 18,
+      "app": "Help Scout",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 19,
+      "app": "Gorgias",
+      "category": "Support and Helpdesk"
+    },
+    {
+      "id": 22,
+      "app": "Twilio",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 23,
+      "app": "Zoho Cliq",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 24,
+      "app": "Lark",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 25,
+      "app": "Pumble",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 27,
+      "app": "Telegram",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 30,
+      "app": "Vonage",
+      "category": "Communications and Messaging"
+    },
+    {
+      "id": 35,
+      "app": "Mailchimp",
+      "category": "Marketing, Ads, Email and Social"
+    },
+    {
+      "id": 36,
+      "app": "Klaviyo",
+      "category": "Marketing, Ads, Email and Social"
+    },
+    {
+      "id": 37,
+      "app": "systeme.io",
+      "category": "Marketing, Ads, Email and Social"
+    },
+    {
+      "id": 40,
+      "app": "SendGrid",
+      "category": "Marketing, Ads, Email and Social"
+    },
+    {
+      "id": 41,
+      "app": "Shopify",
+      "category": "Ecommerce"
+    },
+    {
+      "id": 42,
+      "app": "WooCommerce",
+      "category": "Ecommerce"
+    },
+    {
+      "id": 43,
+      "app": "BigCommerce",
+      "category": "Ecommerce"
+    },
+    {
+      "id": 48,
+      "app": "Gumroad",
+      "category": "Ecommerce"
+    },
+    {
+      "id": 51,
+      "app": "DataForSEO",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 52,
+      "app": "SE Ranking",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 54,
+      "app": "MrScraper",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 55,
+      "app": "Apify",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 56,
+      "app": "Firecrawl",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 57,
+      "app": "Bright Data",
+      "category": "Data, SEO and Scraping"
+    },
+    {
+      "id": 61,
+      "app": "GitHub",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 62,
+      "app": "Vercel",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 63,
+      "app": "Netlify",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 64,
+      "app": "Cloudflare",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 65,
+      "app": "Supabase",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 68,
+      "app": "MongoDB Atlas",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 69,
+      "app": "Datadog",
+      "category": "Developer, Infra and Data platforms"
+    },
+    {
+      "id": 71,
+      "app": "Notion",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 72,
+      "app": "Airtable",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 73,
+      "app": "Linear",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 74,
+      "app": "Jira",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 75,
+      "app": "Asana",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 76,
+      "app": "Monday.com",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 77,
+      "app": "ClickUp",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 78,
+      "app": "Coda",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 80,
+      "app": "Harvest",
+      "category": "Productivity and Project Management"
+    },
+    {
+      "id": 81,
+      "app": "Stripe",
+      "category": "Finance and Fintech"
+    },
+    {
+      "id": 85,
+      "app": "iPayX",
+      "category": "Finance and Fintech"
+    },
+    {
+      "id": 93,
+      "app": "Fathom",
+      "category": "AI, Research and Media-native"
+    },
+    {
+      "id": 95,
+      "app": "Reducto",
+      "category": "AI, Research and Media-native"
+    },
+    {
+      "id": 96,
+      "app": "Devin",
+      "category": "AI, Research and Media-native"
+    },
+    {
+      "id": 98,
+      "app": "Mermaid CLI",
+      "category": "AI, Research and Media-native"
+    },
+    {
+      "id": 99,
+      "app": "YouTube Transcript",
+      "category": "AI, Research and Media-native"
+    }
+  ],
+  "partner_gated_walls": [
+    {
+      "id": 10,
+      "app": "DealCloud",
+      "category": "CRM and Sales",
+      "blocker": "No public developer signup, partner program, or trial exists for either the REST API or the MCP server; credentials can only be granted by an admin inside an existing paying institutional DealCloud tenant, so Composio cannot self-provision access without a sponsoring client."
+    },
+    {
+      "id": 44,
+      "app": "Salesforce Commerce Cloud",
+      "category": "Ecommerce",
+      "blocker": "No self-serve trial/sandbox; Commerce Cloud requires an existing enterprise contract and a Salesforce-provisioned Business Manager instance. The free developer.salesforce.com signup only grants a standard CRM Developer Edition org, not Commerce Cloud."
+    },
+    {
+      "id": 50,
+      "app": "fanbasis",
+      "category": "Ecommerce",
+      "blocker": "No public API documentation, signup flow, or endpoint exists; the only trace of programmatic access is a marketing-page mention of enterprise 'APIs and SDKs' and an unverified 'MCP beta' card, with no docs, install steps, or endpoint found (commas.com/mcp returns 404)."
+    },
+    {
+      "id": 59,
+      "app": "Waterfall.io",
+      "category": "Data, SEO and Scraping",
+      "blocker": "No discoverable self-serve signup path - the only route to an API key found is booking a sales call, and it's a very small vendor, adding partnership/approval risk on top of that."
+    },
+    {
+      "id": 84,
+      "app": "Paygent Connect",
+      "category": "Finance and Fintech",
+      "blocker": "No discoverable public product, docs, or signup path for 'Paygent Connect'; if it is an NMI white-label, NMI itself requires an existing merchant/reseller relationship before issuing API keys."
+    },
+    {
+      "id": 90,
+      "app": "PitchBook",
+      "category": "Finance and Fintech",
+      "blocker": "Entirely sales/contract-gated - no public signup, trial, or self-serve tier of any kind exists for API, data-feed, or MCP access."
+    },
+    {
+      "id": 92,
+      "app": "Otter.ai",
+      "category": "AI, Research and Media-native",
+      "blocker": "No public API or documented MCP auth/endpoints found for third-party developers; Otter markets an MCP Server but provides no discoverable docs for platforms like Composio to build against."
+    },
+    {
+      "id": 94,
+      "app": "Consensus",
+      "category": "AI, Research and Media-native",
+      "blocker": "No public API, developer docs, or OAuth implementation could be found despite extensive searching across multiple subdomains and search engines; Consensus appears to be a closed consumer/institutional product with no third-party developer program today."
+    }
+  ],
+  "friction_middle_count": 36
+}

@@ -1,0 +1,209 @@
+[
+  {
+    "id": 6,
+    "app": "Podio",
+    "category": "CRM and Sales",
+    "evidence_url": "https://developers.podio.com/authentication",
+    "claimed_auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "OAuth2",
+      "API Key"
+    ],
+    "self_serve_match": true,
+    "auth_overlap": true
+  },
+  {
+    "id": 13,
+    "app": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "evidence_url": "https://developers.freshdesk.com/api/",
+    "claimed_auth_methods": [
+      "API Key",
+      "Basic"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "API Key"
+    ],
+    "self_serve_match": true,
+    "auth_overlap": true
+  },
+  {
+    "id": 27,
+    "app": "Telegram",
+    "category": "Communications and Messaging",
+    "evidence_url": "https://core.telegram.org/bots/api",
+    "claimed_auth_methods": [
+      "Token",
+      "API Key",
+      "Other"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [],
+    "self_serve_match": true,
+    "auth_overlap": null
+  },
+  {
+    "id": 31,
+    "app": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "evidence_url": "https://developers.google.com/google-ads/api/docs/access-levels",
+    "claimed_auth_methods": [
+      "OAuth2",
+      "Token"
+    ],
+    "claimed_self_serve_status": "Mixed",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [],
+    "self_serve_match": true,
+    "auth_overlap": null
+  },
+  {
+    "id": 42,
+    "app": "WooCommerce",
+    "category": "Ecommerce",
+    "evidence_url": "https://woocommerce.com/document/woocommerce-rest-api/",
+    "claimed_auth_methods": [
+      "API Key",
+      "Basic",
+      "Other"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "API Key"
+    ],
+    "self_serve_match": true,
+    "auth_overlap": true
+  },
+  {
+    "id": 59,
+    "app": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "evidence_url": "https://docs.waterfall.io/v1/introduction",
+    "claimed_auth_methods": [
+      "API Key"
+    ],
+    "claimed_self_serve_status": "Gated",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "API Key"
+    ],
+    "self_serve_match": true,
+    "auth_overlap": true
+  },
+  {
+    "id": 62,
+    "app": "Vercel",
+    "category": "Developer, Infra and Data platforms",
+    "evidence_url": "https://vercel.com/docs/rest-api",
+    "claimed_auth_methods": [
+      "Token",
+      "OAuth2"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Gated",
+    "heuristic_signal_counts": {
+      "gated_signals": 1,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "API Key"
+    ],
+    "self_serve_match": false,
+    "auth_overlap": false
+  },
+  {
+    "id": 76,
+    "app": "Monday.com",
+    "category": "Productivity and Project Management",
+    "evidence_url": "https://github.com/mondaycom/mcp",
+    "claimed_auth_methods": [
+      "API Key",
+      "OAuth2"
+    ],
+    "claimed_self_serve_status": "Self-serve",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Inconclusive",
+    "heuristic_signal_counts": {
+      "gated_signals": 0,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [
+      "Token"
+    ],
+    "self_serve_match": true,
+    "auth_overlap": false
+  },
+  {
+    "id": 90,
+    "app": "PitchBook",
+    "category": "Finance and Fintech",
+    "evidence_url": "https://pitchbook.com/help/PitchBook-api",
+    "claimed_auth_methods": [
+      "API Key",
+      "Other"
+    ],
+    "claimed_self_serve_status": "Gated",
+    "fetch_ok": false,
+    "fetch_error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": 91,
+    "app": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "evidence_url": "https://workspace.google.com/products/gemini-notebook",
+    "claimed_auth_methods": [
+      "OAuth2",
+      "API Key"
+    ],
+    "claimed_self_serve_status": "Mixed",
+    "fetch_ok": true,
+    "heuristic_self_serve_guess": "Gated",
+    "heuristic_signal_counts": {
+      "gated_signals": 1,
+      "self_serve_signals": 0
+    },
+    "heuristic_auth_guess": [],
+    "self_serve_match": false,
+    "auth_overlap": null
+  }
+]
