@@ -5,3 +5,7 @@ __pycache__/
 .env
 data/raw/.cache/
 
+.env
+__pycache__/
+*.tmp
+data/agent_run/cache/

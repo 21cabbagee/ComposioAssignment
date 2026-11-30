@@ -1,0 +1,93 @@
+[
+  {
+    "app": "Otter.ai",
+    "field": "auth_methods",
+    "before": [
+      "Other"
+    ],
+    "after": [
+      "OAuth2"
+    ]
+  },
+  {
+    "app": "Otter.ai",
+    "field": "self_serve_status",
+    "before": "Gated",
+    "after": "Mixed"
+  },
+  {
+    "app": "Otter.ai",
+    "field": "buildability_verdict",
+    "before": "Blocked",
+    "after": "Buildable with friction"
+  },
+  {
+    "app": "Consensus",
+    "field": "auth_methods",
+    "before": [
+      "Other"
+    ],
+    "after": [
+      "OAuth2",
+      "API Key"
+    ]
+  },
+  {
+    "app": "Consensus",
+    "field": "self_serve_status",
+    "before": "Gated",
+    "after": "Mixed"
+  },
+  {
+    "app": "Consensus",
+    "field": "api_style",
+    "before": [
+      "None public"
+    ],
+    "after": [
+      "REST",
+      "Other"
+    ]
+  },
+  {
+    "app": "Consensus",
+    "field": "mcp_presence",
+    "before": "None found",
+    "after": "Official MCP"
+  },
+  {
+    "app": "Consensus",
+    "field": "buildability_verdict",
+    "before": "Blocked",
+    "after": "Buildable with friction"
+  },
+  {
+    "app": "Pipedrive",
+    "field": "mcp_presence",
+    "before": "Community MCP",
+    "after": "Official MCP"
+  },
+  {
+    "app": "WooCommerce",
+    "field": "mcp_presence",
+    "before": "Community MCP",
+    "after": "Official MCP"
+  },
+  {
+    "app": "Harvest",
+    "field": "mcp_presence",
+    "before": "Community MCP",
+    "after": "Official MCP"
+  },
+  {
+    "app": "YouTube Transcript",
+    "field": "auth_methods",
+    "before": [
+      "API Key"
+    ],
+    "after": [
+      "API Key",
+      "OAuth2"
+    ]
+  }
+]

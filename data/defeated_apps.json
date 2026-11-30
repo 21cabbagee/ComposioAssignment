@@ -1,7 +1,18 @@
 [
-  {"app": "Paygent Connect", "reason": "No matching public product could be found at all, despite direct domain guesses, multiple search engines, and checking NMI's own partner portal. Self-rated Low confidence — the one row in the dataset we can't stand behind, and we're saying so rather than papering over it with a guess."},
-  {"app": "Otter.ai", "reason": "Markets an “Otter MCP Server” directly on its homepage with zero linked documentation anywhere. Independently verified firsthand that the docs genuinely don't exist — this isn't a case of the research missing something that's actually there."},
-  {"app": "Consensus", "reason": "consensus.app actively blocks automated access (HTTP 403, confirmed independently in a separate session). No API reference, OAuth flow, or developer docs exist on any subdomain tried, despite the brief's hint suggesting one might."},
-  {"app": "fanbasis (now Commas)", "reason": "Rebranded from FanBasis to Commas mid-research. The only trace of programmatic access is an unverified “MCP beta” marketing teaser — its own linked docs URL 404s."},
-  {"app": "PitchBook", "reason": "Not uncertain, but genuinely hard to research directly: the marketing site itself returned HTTP 403 to three independent fetch attempts across this project. The “Gated” verdict is solid, but it's built on convergent third-party corroboration rather than primary docs, because primary docs actively resist automated access."}
+  {
+    "app": "Paygent Connect",
+    "reason": "No matching public product could be found at all, despite direct domain guesses, multiple search engines, and checking NMI's own partner portal. Self-rated Low confidence — the one row in the dataset we can't stand behind, and we're saying so rather than papering over it with a guess."
+  },
+  {
+    "app": "fanbasis (now Commas)",
+    "reason": "Rebranded from FanBasis to Commas mid-research. The only trace of programmatic access is an unverified “MCP beta” marketing teaser — its own linked docs URL 404s."
+  },
+  {
+    "app": "PitchBook",
+    "reason": "Not uncertain, but genuinely hard to research directly: the marketing site itself returned HTTP 403 to three independent fetch attempts across this project. The “Gated” verdict is solid, but it's built on convergent third-party corroboration rather than primary docs, because primary docs actively resist automated access."
+  },
+  {
+    "app": "Otter.ai and Consensus",
+    "reason": "The August research reported no usable docs for either. Both have vendor documentation; these were research misses, not closed platforms."
+  }
 ]
