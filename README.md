@@ -5,7 +5,7 @@ auth does it use, is it self-serve or gated, how broad is its API, does it alrea
 have an MCP, and could Composio build an agent toolkit for it today?**
 
 **Case study:** `index.html` (open it directly, no server needed — everything is
-inlined) · **Live link:** _add after deploy, see below_.
+inlined) · **Live link:** https://21cabbagee.github.io/ComposioAssignment/
 
 This is the take-home for the Composio AI Product Ops Intern role. The brief: research
 100 apps across 10 categories, do it with an agent rather than by hand, find the
