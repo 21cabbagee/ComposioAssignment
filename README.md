@@ -49,8 +49,7 @@ gated (with the reasoning, not just the label), API surface + style, existing MC
 presence, a buildability verdict + blocker, an evidence URL, and a self-reported
 confidence.
 
-Nothing here was hand-typed from memory — every row's `evidence_url` is a real page
-an agent (or, for the verification pass, a human) actually opened.
+Each row carries an `evidence_url`. Not every claim in a row is supported by that single page.
 
 ## Reproducing the pipeline
 
@@ -86,36 +85,28 @@ python3 scripts/inject_data.py --repo-url https://github.com/<org>/<repo>
 open index.html   # or just double-click it — it's fully self-contained
 ```
 
-## Verification — how we know the findings are trustworthy
+## Verification: what was and was not checked
 
-Full methodology and the row-by-row audit trail are in the "Verification &
-Trustworthiness" section of `index.html` (backed by `data/verification_meta.json` and
-`data/verification_sample.json`). Three independent layers, cheapest first — this is
-not one pass grading itself:
+On 1 December 2026 an AI assistant (not a person) re-checked auth and MCP for one random app per
+category plus three suspect rows. See `data/verification_meta.json`, `data/verification_sample.json`
+and `data/corrections.json`. `data/apps_pass1.json` is the untouched August first pass.
 
-1. **Internal consistency** (script, 100/100 apps) — checks every row for logical
-   contradictions (a "Ready" verdict paired with "Gated" status, a blocker-less
-   non-Ready verdict, an invalid evidence URL). **0 found.**
-2. **Mechanical live re-check** (script, zero-LLM, stdlib-only, stratified sample) —
-   re-fetches each sampled `evidence_url` live and keyword-scans the real page text,
-   independent of anything a research agent said. **77.8% raw agreement** (9/10 pages
-   fetched — the 10th, PitchBook, returned HTTP 403 to this script too). Both
-   disagreements were root-caused, not just scored: one was an API endpoint literally
-   named "request access to a team" (Vercel), the other a generic sitewide "Contact
-   sales" nav link (a Google Workspace marketing page) — false alarms from the naive
-   check, not dataset errors.
-3. **Independent hand + blind-agent verification** (18 checks across all 10
-   categories) — including a fully blind re-research pass, done *before* reading any
-   agent output, on the 6 apps flagged as classic gating traps (DealCloud, PitchBook,
-   Salesforce, Salesforce Commerce Cloud, WhatsApp Business, Amazon SP-API).
-   **17 of 18 confirmed** directly against live docs; 1 (an exact approval-process
-   detail for Copper's OAuth flow) was inconclusive rather than contradicted.
+The earlier 77.8% / 94.4% / "0 errors" figures are withdrawn. Access, API surface and buildability
+have not been sampled, and no independent human hand check is documented yet.
 
-**Net result: 0 confirmed factual errors in the shipped dataset**, and we're reporting
-that honestly rather than manufacturing a more dramatic before/after — see the case
-study for the handful of apps (Paygent Connect, Otter.ai, Consensus, fanbasis/Commas)
-that genuinely beat clean automated extraction and are flagged Low/Medium confidence
-rather than guessed at.
+## Runnable research agent (`agent/`)
+
+Composio SDK search/fetch/catalog plus any OpenAI-compatible model. Offline tests pass; it has
+**not** been run against live services, and it did not produce the dataset on the page.
+
+    pip install -r requirements.txt && playwright install chromium
+    cp .env.example .env                 # your keys; never commit
+    python -m unittest discover -s tests -t .
+    python -m agent doctor
+    python -m agent run --ids 1 2 3
+    python -m agent sample               # blind 20-app sheet to fill by hand
+    python -m agent score
+    python -m agent build                # -> data/agent_run/report.html
 
 ## Deployment
 

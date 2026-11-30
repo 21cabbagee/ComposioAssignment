@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can 100 apps become agent toolkits?</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#17181c;--mute:#656a73;--line:#e4e2dc;--acc:#2447d8;--ok:#167a4a;--mid:#9a6400;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#111215;--card:#191b20;--ink:#eceef2;--mute:#9aa0ab;--line:#2c2f36;--acc:#8ea2ff;--ok:#5fd39a;--mid:#e8b45a;--bad:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 18px 80px}
+h1{font-size:clamp(24px,3.6vw,38px);line-height:1.2;margin:.2em 0 .5em;letter-spacing:-.02em}
+h2{margin:48px 0 12px;font-size:21px}h3{font-size:15px;margin:22px 0 8px}a{color:var(--acc)}
+nav a{margin-right:14px}.kicker,small{color:var(--mute)}small{display:block;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px}
+.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin-top:0}.stats{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}.stat{min-width:190px}.stat b{display:block;font-size:34px}
+.bar{display:grid;grid-template-columns:minmax(110px,45%) 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar i{background:var(--line);height:8px;border-radius:4px}.bar b{display:block;height:8px;background:var(--acc);border-radius:4px}.bar em{font-style:normal;text-align:right}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:2px;font-size:13px}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);max-height:75vh}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+.scroll th{position:sticky;top:0;background:var(--card)}
+.v{font-weight:600;white-space:nowrap}.ready{color:var(--ok)}.ready_with_friction{color:var(--mid)}.needs_outreach,.not_viable{color:var(--bad)}
+.warn{border-left:4px solid var(--mid);padding:8px 12px;background:var(--card)}
+input,select{font:inherit;padding:6px 9px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;margin:0 6px 10px 0}
+ol.flow li{margin:4px 0}.mine li{margin:5px 0}
+</style></head><body><main>
+<div class="kicker">Toolkit research · {{N}} apps</div>
+<h1>{{HEADLINE}}</h1>
+{{MINE}}
+<nav><a href="#patterns">Patterns</a><a href="#proof">Accuracy</a><a href="#agent">Agent</a><a href="#matrix">All apps</a><a href="#data">JSON</a></nav>
+
+<h2 id="patterns">Patterns</h2>
+<div class="grid">
+<div class="card"><h3>Auth methods (apps can have several)</h3>{{AUTH}}</div>
+<div class="card"><h3>Self-serve share by category</h3>{{CATS}}</div>
+<div class="card"><h3>What blocks the rest</h3>{{BLOCKERS}}</div>
+<div class="card"><h3>Existing MCP servers</h3>{{MCP}}</div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Easy wins: {{NWINS}} ready, {{NNEW}} with no Composio catalog match</h3>{{NEWWINS}}<small>Matched by app name; check naming variants before treating as a gap.</small></div>
+<div class="card"><h3>Needs outreach ({{NOUT}})</h3>{{OUTREACH}}</div>
+</div>
+
+<h2 id="proof">How far to trust this</h2>
+{{ACCURACY}}
+
+<h2 id="agent">The agent</h2>
+<ol class="flow">
+<li><b>Pass 1 (baseline):</b> one Composio search per app; the model answers from the search summary. Kept to measure improvement.</li>
+<li><b>Pass 2 (grounded):</b> targeted searches, then Composio fetches the pages (headless browser if a page is thin). Each answer needs a verbatim quote.</li>
+<li><b>Loop 1, quote check:</b> code confirms the quote is really on the fetched page.</li>
+<li><b>Loop 2, sceptic:</b> a second model call tries to refute each claim from its quote.</li>
+<li><b>Loop 3, catalog:</b> auth is compared with Composio's own toolkit catalog.</li>
+<li><b>Loop 4, logic:</b> contradictory fields are rejected. Failures are re-researched with the reason, up to two rounds.</li>
+<li><b>Human:</b> supplies API keys, fills the blind sample from real docs, reviews flags. Human fixes to the matrix are marked ✎ and are not counted in accuracy.</li>
+</ol>
+<p>Model: {{MODEL}}</p>
+{{PROOF}}
+<h3>Where it struggled</h3><ul>{{DEFEATED}}</ul>
+
+<h2 id="matrix">All apps</h2>
+<input id="q" placeholder="Filter by app, auth, category…" aria-label="Filter">
+<select id="s" aria-label="Verdict"><option value="">All verdicts</option><option value="ready">ready</option><option value="ready_with_friction">ready with friction</option><option value="needs_outreach">needs outreach</option><option value="not_viable">not viable</option><option value="unknown">unknown</option></select>
+<div class="scroll"><table><thead><tr><th>#</th><th>App</th><th>Category</th><th>Auth</th><th>Access</th><th>API</th><th>MCP</th><th>Verdict / blocker</th><th>Evidence</th></tr></thead><tbody id="t">{{MATRIX}}</tbody></table></div>
+<small>⚑ failed an automated check · ✎ corrected by a human · hover an evidence link to see the quote</small>
+<p id="data">For agents: the full dataset is in <code>&lt;script type="application/json" id="dataset"&gt;</code> in this page.</p>
+</main>
+<script type="application/json" id="dataset">{{DATA}}</script>
+<script>
+const q=document.getElementById('q'),s=document.getElementById('s');
+function f(){for(const r of document.querySelectorAll('#t tr'))r.hidden=!(r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!s.value||r.dataset.v===s.value))}
+q.oninput=s.onchange=f;
+</script>
+</body></html>

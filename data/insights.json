@@ -2,37 +2,37 @@
   "total_apps": 100,
   "headline": {
     "self_serve_pct": 62.0,
-    "gated_pct": 16.0,
-    "mixed_pct": 22.0,
+    "gated_pct": 14.0,
+    "mixed_pct": 24.0,
     "dominant_auth": "OAuth2",
-    "mcp_coverage_pct": 94.0,
-    "official_mcp_pct": 61.0,
+    "mcp_coverage_pct": 95.0,
+    "official_mcp_pct": 65.0,
     "ready_pct": 60.0,
-    "blocked_pct": 9.0,
+    "blocked_pct": 7.0,
     "easy_wins_count": 56,
-    "partner_gated_walls_count": 8
+    "partner_gated_walls_count": 6
   },
   "auth_distribution_overall": {
-    "OAuth2": 67,
+    "OAuth2": 70,
     "Basic": 14,
     "Token": 26,
-    "API Key": 64,
-    "Other": 13
+    "API Key": 65,
+    "Other": 11
   },
   "self_serve_distribution_overall": {
     "Self-serve": 62,
-    "Mixed": 22,
-    "Gated": 16
+    "Mixed": 24,
+    "Gated": 14
   },
   "mcp_distribution_overall": {
-    "Official MCP": 61,
-    "Community MCP": 33,
-    "None found": 6
+    "Official MCP": 65,
+    "Community MCP": 30,
+    "None found": 5
   },
   "buildability_distribution_overall": {
     "Ready": 60,
-    "Buildable with friction": 31,
-    "Blocked": 9
+    "Buildable with friction": 33,
+    "Blocked": 7
   },
   "confidence_distribution_overall": {
     "High": 75,
@@ -41,28 +41,24 @@
   },
   "top_blockers": [
     [
-      "Partner / sales-gated approval",
+      "Manual approval / review process",
       9
     ],
     [
-      "Manual approval / review process",
-      8
+      "Partner / sales-gated approval",
+      9
     ],
     [
       "Requires a paid plan or account",
       7
     ],
     [
-      "No public API / docs",
-      4
+      "Other / app-specific blocker",
+      3
     ],
     [
       "Per-instance credentials, no centralized OAuth",
       3
-    ],
-    [
-      "Other / app-specific blocker",
-      2
     ],
     [
       "Business / identity verification",
@@ -74,6 +70,10 @@
     ],
     [
       "Local/OSS tool, no hosted API to gate",
+      2
+    ],
+    [
+      "No public API / docs",
       2
     ],
     [
@@ -221,15 +221,15 @@
       "n": 10,
       "dominant_auth": "API Key",
       "auth_distribution": {
-        "OAuth2": 3,
-        "API Key": 6,
-        "Other": 4,
-        "Token": 1
+        "OAuth2": 6,
+        "API Key": 7,
+        "Token": 1,
+        "Other": 2
       },
       "self_serve_pct": 60.0,
-      "gated_pct": 20.0,
-      "mixed_pct": 20.0,
-      "mcp_coverage_pct": 80.0,
+      "gated_pct": 0.0,
+      "mixed_pct": 40.0,
+      "mcp_coverage_pct": 90.0,
       "ready_pct": 60.0
     }
   },
@@ -551,19 +551,7 @@
       "app": "PitchBook",
       "category": "Finance and Fintech",
       "blocker": "Entirely sales/contract-gated - no public signup, trial, or self-serve tier of any kind exists for API, data-feed, or MCP access."
-    },
-    {
-      "id": 92,
-      "app": "Otter.ai",
-      "category": "AI, Research and Media-native",
-      "blocker": "No public API or documented MCP auth/endpoints found for third-party developers; Otter markets an MCP Server but provides no discoverable docs for platforms like Composio to build against."
-    },
-    {
-      "id": 94,
-      "app": "Consensus",
-      "category": "AI, Research and Media-native",
-      "blocker": "No public API, developer docs, or OAuth implementation could be found despite extensive searching across multiple subdomains and search engines; Consensus appears to be a closed consumer/institutional product with no third-party developer program today."
     }
   ],
-  "friction_middle_count": 36
+  "friction_middle_count": 38
 }

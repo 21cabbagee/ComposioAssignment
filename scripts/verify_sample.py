@@ -5,7 +5,7 @@ For a stratified sample of apps from data/apps.json, re-fetch the claimed
 evidence_url live and run keyword heuristics over the real page text to sanity-check
 the claimed auth_methods and self_serve_status. This is the cheap, fast, zero-LLM
 check that runs before the slower human/agent adjudication pass (see
-data/verification_log.json for that deeper pass, produced by hand + a blind
+data/verification_sample.json for that deeper pass, produced by hand + a blind
 independent research agent, not by this script).
 
 This script deliberately uses only the Python stdlib (urllib + re) so it runs with
@@ -110,7 +110,7 @@ def main():
                 "heuristic_self_serve_guess": guess_status,
                 "heuristic_signal_counts": {"gated_signals": gated_hits, "self_serve_signals": self_serve_hits},
                 "heuristic_auth_guess": guess_auth,
-                "self_serve_match": guess_status in (app["self_serve_status"], "Inconclusive"),
+                "self_serve_match": None if guess_status == "Inconclusive" else guess_status == app["self_serve_status"],
                 "auth_overlap": bool(set(guess_auth) & set(app["auth_methods"])) if guess_auth else None,
             })
         except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, ValueError) as e:
@@ -121,10 +121,12 @@ def main():
         json.dump(results, f, indent=2)
 
     checked = [r for r in results if r.get("fetch_ok")]
-    matches = [r for r in checked if r.get("self_serve_match")]
+    decided = [r for r in checked if r.get("self_serve_match") is not None]
+    matches = [r for r in decided if r["self_serve_match"]]
     print(f"sampled {len(sample)} apps, {len(checked)} fetched successfully")
-    if checked:
-        print(f"heuristic self-serve agreement: {len(matches)}/{len(checked)} = {100*len(matches)/len(checked):.1f}%")
+    print(f"no signal either way: {len(checked) - len(decided)}")
+    if decided:
+        print(f"agreement where the heuristic had a signal: {len(matches)}/{len(decided)}")
     print(f"wrote {args.output}")
 
 
